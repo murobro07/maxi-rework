@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAXI RESTAURANT | SİBER DİJİTAL MENÜ</title>
+    <!-- Google Fonts ve İkonlar -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ==========================================================================
+           CYBERPUNK / GAMER HUD TEMA - YANARLI DÖNERLİ ÖZEL CSS
+           ========================================================================== */
+
+        html {
+            scroll-behavior: smooth;
+            box-sizing: border-box;
+            background-color: #030508;
+        }
+        *, *:before, *:after {
+            box-sizing: inherit;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            max-width: 100vw;
+            overflow-x: hidden;
+            background-color: #030508;
+            color: #00ffcc; /* Siber Turkuaz */
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: 120px;
+            /* Arka planda siber lazer ızgarası */
+            background-image: 
+                linear-gradient(rgba(0, 255, 204, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 204, 0.02) 1px, transparent 1px);
+            background-size: 25px 25px;
+        }
+
+        :root {
+            --bg-color: #030508;
+            --surface-color: #090f1a;
+            --meze: #00ffcc;       /* Cyber Turkuaz */
+            --arasicak: #ff3366;   /* Neon Pembe */
+            --deniz: #3399ff;      /* Lazer Mavi */
+            --tatli: #cc33ff;      /* Matrix Mor */
+            --icecek: #ffcc00;     /* Elektrik Sarı */
+        }
+
+        /* SİBER HEADER */
+        header {
+            text-align: center;
+            padding: 60px 20px 40px 20px;
+            background: linear-gradient(180deg, rgba(3, 5, 8, 0.4), #030508), url('https://images.unsplash.com/photo-1551782450-a2132b4ba21d?auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            border-bottom: 2px dashed rgba(0, 255, 204, 0.2);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #fff;
+            text-shadow: 0 0 10px #ff0055, 0 0 20px var(--meze);
+            letter-spacing: 4px;
+            margin-bottom: 8px;
+            animation: glitchPulse 2s infinite alternate;
+        }
+
+        @keyframes glitchPulse {
+            0% { text-shadow: 0 0 10px #ff0055, 0 0 20px var(--meze); transform: scale(1); }
+            100% { text-shadow: 0 0 20px var(--meze), 0 0 40px #ff0055; transform: scale(1.02); }
+        }
+
+        header p {
+            font-size: 0.85rem;
+            color: #8fa1b8;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* HUD TARZI BİLGİ ROZETLERİ */
+        .info-badges {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+        .badge {
+            background: rgba(9, 15, 26, 0.8);
+            padding: 8px 16px;
+            border: 1px solid var(--meze);
+            font-size: 0.75rem;
+            color: #fff;
+            box-shadow: 0 0 8px rgba(0, 255, 204, 0.2);
+            clip-path: polygon(0 0, 92% 0, 100% 100%, 8% 100%);
+        }
+        .badge i {
+            color: var(--meze);
+            margin-right: 6px;
+        }
+
+        /* KAYAN NEON KATEGORİ NAVİGASYONU (RGB DALGALI) */
+        .category-nav-container {
+            position: sticky;
+            top: 0;
+            background-color: rgba(3, 5, 8, 0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            z-index: 999;
+            padding: 15px 0;
+        }
+        .category-nav {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .category-nav::-webkit-scrollbar { display: none; }
+
+        .nav-btn {
+            background: #0f1a2e;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 12px 24px;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+        }
+
+        /* AKTİF BUTONLARDA NEON RENK PATLAMALARI */
+        .nav-btn.active[onclick*="soguk-mezeler"] { background: var(--meze); color: #000; box-shadow: 0 0 20px var(--meze); }
+        .nav-btn.active[onclick*="ara-sicaklar"] { background: var(--arasicak); color: #fff; box-shadow: 0 0 20px var(--arasicak); }
+        .nav-btn.active[onclick*="deniz-urunleri"] { background: var(--deniz); color: #fff; box-shadow: 0 0 20px var(--deniz); }
+        .nav-btn.active[onclick*="tatlilar"] { background: var(--tatli); color: #fff; box-shadow: 0 0 20px var(--tatli); }
+        .nav-btn.active[onclick*="icecekler"] { background: var(--icecek); color: #000; box-shadow: 0 0 20px var(--icecek); }
+
+        /* MENÜ CONTAINER */
+        .menu-container {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 15px;
+        }
+        .menu-section {
+            margin-bottom: 50px;
+            scroll-margin-top: 90px;
+        }
+        .section-title {
+            text-transform: uppercase;
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+        @media(min-width: 768px) {
+            .menu-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        /* ULTRA SİBER YEMEK KARTLARI */
+        .menu-item {
+            background: var(--surface-color);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .menu-item:hover {
+            transform: scale(1.02) translateY(-3px);
+            background: #0f192b;
+        }
+
+        .item-details h3 {
+            font-size: 1.15rem;
+            color: #fff;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .item-details p {
+            color: #94a3b8;
+            font-size: 0.85rem;
+            line-height: 1.5;
+        }
+
+        /* KATEGORİ BAZLI RENKLENDİRME MOTORU */
+        #soguk-mezeler .section-title { color: var(--meze); text-shadow: 0 0 10px rgba(0, 255, 204, 0.3); }
+        #soguk-mezeler .menu-item { border-left: 4px solid var(--meze); }
+        #soguk-mezeler .menu-item:hover { border-color: var(--meze); box-shadow: 0 0 15px rgba(0, 255, 204, 0.2); }
+        #soguk-mezeler .item-price { color: #000; background: var(--meze); box-shadow: 0 0 10px var(--meze); }
+
+        #ara-sicaklar .section-title { color: var(--arasicak); text-shadow: 0 0 10px rgba(255, 51, 102, 0.3); }
+        #ara-sicaklar .menu-item { border-left: 4px solid var(--arasicak); }
+        #ara-sicaklar .menu-item:hover { border-color: var(--arasicak); box-shadow: 0 0 15px rgba(255, 51, 102, 0.2); }
+        #ara-sicaklar .item-price { color: #fff; background: var(--arasicak); box-shadow: 0 0 10px var(--arasicak); }
+
+        #deniz-urunleri .section-title { color: var(--deniz); text-shadow: 0 0 10px rgba(51, 153, 255, 0.3); }
+        #deniz-urunleri .menu-item { border-left: 4px solid var(--deniz); }
+        #deniz-urunleri .menu-item:hover { border-color: var(--deniz); box-shadow: 0 0 15px rgba(51, 153, 255, 0.2); }
+        #deniz-urunleri .item-price { color: #fff; background: var(--deniz); box-shadow: 0 0 10px var(--deniz); }
+
+        #tatlilar .section-title { color: var(--tatli); text-shadow: 0 0 10px rgba(204, 51, 255, 0.3); }
+        #tatlilar .menu-item { border-left: 4px solid var(--tatli); }
+        #tatlilar .menu-item:hover { border-color: var(--tatli); box-shadow: 0 0 15px rgba(204, 51, 255, 0.2); }
+        #tatlilar .item-price { color: #fff; background: var(--tatli); box-shadow: 0 0 10px var(--tatli); }
+
+        #icecekler .section-title { color: var(--icecek); text-shadow: 0 0 10px rgba(255, 204, 0, 0.3); }
+        #icecekler .menu-item { border-left: 4px solid var(--icecek); }
+        #icecekler .menu-item:hover { border-color: var(--icecek); box-shadow: 0 0 15px rgba(255, 204, 0, 0.2); }
+        #icecekler .item-price { color: #000; background: var(--icecek); box-shadow: 0 0 10px var(--icecek); }
+
+        /* HUD TARZI KESKİN FİYAT ETİKETLERİ */
+        .item-price {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            font-size: 1.1rem;
+            padding: 6px 14px;
+            white-space: nowrap;
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 15% 100%);
+        }
+
+        /* NABIZ EFEKTLİ GARSON ÇAĞIR BUTONU */
+        .waiter-btn {
+            position: fixed;
+            bottom: 25px;
+            right: 20px;
+            background: #030508;
+            color: #ff3366;
+            border: 2px solid #ff3366;
+            padding: 16px 24px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 15px rgba(255, 51, 102, 0.4);
+            cursor: pointer;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            clip-path: polygon(0 0, 100% 0, 85% 100%, 0% 100%);
+            animation: pulseGlow 1.5s infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 10px rgba(255, 51, 102, 0.4); transform: scale(1); }
+            100% { box-shadow: 0 0 25px rgba(255, 51, 102, 0.8); border-color: #fff; transform: scale(1.04); }
+        }
+
+        /* POPUP MODAL SİSTEMİ */
+        .modal-mask {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(3, 5, 8, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+            padding: 20px;
+        }
+        .modal-mask.open { opacity: 1; pointer-events: auto; }
+        .modal-content {
+            background: #090f1a;
+            border: 2px solid #00ffcc;
+            max-width: 450px;
+            width: 100%;
+            padding: 30px;
+            position: relative;
+            box-shadow: 0 0 30px rgba(0, 255, 204, 0.3);
+        }
+        .modal-close {
+            position: absolute;
+            top: 15px; right: 15px;
+            background: none; border: 1px solid #00ffcc;
+            color: #00ffcc; width: 30px; height: 30px;
+            cursor: pointer; display: flex; align-items: center; justify-content: center;
+        }
+        .modal-title { font-size: 1.5rem; color: #fff; font-weight: 800; margin-bottom: 5px; text-transform: uppercase; }
+        .modal-price { font-family: 'Orbitron', sans-serif; font-size: 1.3rem; color: #ffcc00; margin-bottom: 15px; font-weight: 900; }
+        .modal-desc { color: #cbd5e1; font-size: 0.95rem; line-height: 1.6; }
+    </style>
+</head>
+<body>
+
+    <!-- BARKOD / HUD HEADER -->
+    <header>
+        <h1>MAXI RESTAURANT</h1>
+        <p>Balık & Yeni Nesil Meyhane — Alanya</p>
+        
+        <div class="info-badges">
+            <div class="badge"><i class="fa-solid fa-fish"></i> Taze Deniz Ürünleri</div>
+            <div class="badge"><i class="fa-solid fa-music"></i> Canlı Müzik & Fasıl</div>
+            <div class="badge"><i class="fa-solid fa-location-dot"></i> Dinek, Alanya</div>
+        </div>
+    </header>
+
+    <!-- KATEGORİ SEÇİCİ -->
+    <div class="category-nav-container">
+        <div class="category-nav">
+            <button class="nav-btn active" onclick="scrollToSection('soguk-mezeler', this)">Soğuk Mezeler</button>
+            <button class="nav-btn" onclick="scrollToSection('ara-sicaklar', this)">Ara Sıcaklar</button>
+            <button class="nav-btn" onclick="scrollToSection('deniz-urunleri', this)">Deniz Ürünleri</button>
+            <button class="nav-btn" onclick="scrollToSection('tatlilar', this)">Tatlılar</button>
+            <button class="nav-btn" onclick="scrollToSection('icecekler', this)">İçecekler</button>
+        </div>
+    </div>
+
+    <!-- MENÜ İÇERİKLERİ -->
+    <div class="menu-container">
+        
+        <!-- SOĞUK MEZELER -->
+        <section id="soguk-mezeler" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-snowflake"></i> Soğuk Mezeler</h2>
+            <div class="menu-grid">
+                <div class="menu-item" onclick="openModal('Kavun & Ezine Peyniri', '180 TL', 'Olgunlaşmış Edremit ezine peyniri ve tatlı Alanya kavunu.')">
+                    <div class="item-details">
+                        <h3>Kavun & Ezine Peyniri</h3>
+                        <p>Olgunlaşmış Edremit ezine peyniri ve tatlı Alanya kavunu.</p>
+                    </div>
+                    <div class="item-price">180 TL</div>
+                </div>
+                <div class="menu-item" onclick="openModal('Deniz Börülcesi', '140 TL', 'Sarımsaklı zeytinyağı ve taze limon sosu eşliğinde deniz börülcesi.')">
+                    <div class="item-details">
+                        <h3>Deniz Börülcesi</h3>
+                        <p>Sarımsaklı zeytinyağı ve taze limon sosu ile.</p>
+                    </div>
+                    <div class="item-price">140 TL</div>
+                </div>
+                <div class="menu-item" onclick="openModal('Girit Ezmesi', '150 TL', 'Üç çeşit özel peynir, fıstık, ceviz ve sızma zeytinyağı karışımı.')">
+                    <div class="item-details">
+                        <h3>Girit Ezmesi</h3>
+                        <p>Üç çeşit peynir, fıstık, ceviz ve sızma zeytinyağı.</p>
+                    </div>
+                    <div class="item-price">150 TL</div>
+                </div>
+                <div class="menu-item" onclick="openModal('Köpoğlu', '140 TL', 'Süzme yoğurt yatağında közlenmiş patlıcan ve biber küpleri.')">
+                    <div class="item-details">
+                        <h3>Köpoğlu</h3>
+                        <p>Süzme yoğurt yatağında közlenmiş patlıcan ve biber küpleri.</p>
+                    </div>
+                    <div class="item-price">140 TL</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ARA SICAKLAR -->
+        <section id="ara-sicaklar" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-fire"></i> Ara Sıcaklar</h2>
+            <div class="menu-grid">
+                <div class="menu-item" onclick="openModal('Tereyağlı Karides Tava', '320 TL', 'Pul biber, sarımsak ve güveçte eritilmiş sıcak tereyağı eşliğinde.')">
+                    <div class="item-details">
+                        <h3>Tereyağlı Karides Tava</h3>
+                        <p>Pul biber, sarımsak ve eritilmiş sıcak tereyağı eşliğinde.</p>
+                    </div>
+                    <div class="item-price">320 TL</div>
+                </div>
+                <div class="menu-item" onclick="openModal('Kalamar Tava', '340 TL', 'Altın sarısı çıtır kalamar halkaları, yanında özel tarator sos ile.')">
+                    <div class="item-details">
+                        <h3>Kalamar Tava</h3>
+                        <p>Altın sarısı çıtır kalamar halkaları, özel tarator sos ile.</p>
+                    </div>
+                    <div class="item-price">340 TL</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DENİZ ÜRÜNLERİ -->
+        <section id="deniz-urunleri" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-fish-fins"></i> Deniz Ürünleri / Balıklar</h2>
+            <div class="menu-grid">
+                <div class="menu-item" onclick="openModal('Levrek Izgara', '480 TL', 'Taze deniz levreği, Akdeniz yeşillikleri ve kırmızı soğan eşliğinde kömür ateşinde.')">
+                    <div class="item-details">
+                        <h3>Levrek Izgara</h3>
+                        <p>Mevsim yeşillikleri ve limon ile kömür ateşinde levrek.</p>
+                    </div>
+                    <div class="item-price">480 TL</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TATLILAR -->
+        <section id="tatlilar" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-ice-cream"></i> Tatlılar</h2>
+            <div class="menu-grid">
+                <div class="menu-item" onclick="openModal('Fırın Helva', '160 TL', 'Sıcak servis edilen geleneksel fırınlanmış tahin helvası.')">
+                    <div class="item-details">
+                        <h3>Fırın Helva</h3>
+                        <p>Güveçte sıcak fırınlanmış tahin helvası.</p>
+                    </div>
+                    <div class="item-price">160 TL</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- İÇECEKLER -->
+        <section id="icecekler" class="menu-section">
+            <h2 class="section-title"><i class="fa-solid fa-wine-glass"></i> İçecekler</h2>
+            <div class="menu-grid">
+                <div class="menu-item" onclick="openModal('Yeni Nesil Şalgam', '60 TL', 'Özel yapım acılı veya acısız Adana şalgamı.')">
+                    <div class="item-details">
+                        <h3>Yeni Nesil Şalgam</h3>
+                        <p>Geleneksel yöntemlerle kurulmuş buzlu şalgam suyu.</p>
+                    </div>
+                    <div class="item-price">60 TL</div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- SİBER GARSON SİNYALİ -->
+    <button class="waiter-btn" onclick="alert('Garson Çağrısı Gönderildi! // LINK_CONNECTED')">
+        <i class="fa-solid fa-bell"></i> Garson Çağır
+    </button>
+
+    <!-- SİBER DETAY MODALI -->
+    <div id="detailModal" class="modal-mask" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+            <div id="m-title" class="modal-title">Yemek Adı</div>
+            <div id="m-price" class="modal-price">00 TL</div>
+            <p id="m-desc" class="modal-desc">Detaylar.</p>
+        </div>
+    </div>
+
+    <!-- SCRIPT MOTORU -->
+    <script>
+        function openModal(title, price, desc) {
+            document.getElementById('m-title').innerText = title;
+            document.getElementById('m-price').innerText = price;
+            document.getElementById('m-desc').innerText = desc;
+            document.getElementById('detailModal').classList.add('open');
+        }
+        function closeModal() {
+            document.getElementById('detailModal').classList.remove('open');
+        }
+        function scrollToSection(id, element) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            element.classList.add('active');
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
